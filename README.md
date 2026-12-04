@@ -27,6 +27,8 @@ Purest Admin 是一套真正意义上前后端分离、深度适配企业RBAC权
 
 - [http://docs.purestadmin.com](http://docs.purestadmin.com)
 - 文档提供本项目的结构说明以及再次开发中需要的注意事项，记录常见问题以及相关处理方式
+- 特别提醒：发布到生产环境出现403未授权，请查看http://docs.purestadmin.com/guide/question.html
+- 后端部署建议使用命令行，直接双击默认端口5000，需要在配置文件自行修改端口
 
 ### 完成功能
 

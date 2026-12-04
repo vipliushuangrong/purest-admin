@@ -38,7 +38,7 @@ namespace PurestAdmin.Multiplex
                 {
                     container.UseFileSystem(fileSystem =>
                     {
-                        fileSystem.BasePath = fileSystemOptions.Path ?? Path.Combine(AppContext.BaseDirectory, "FileSystem");
+                        fileSystem.BasePath = fileSystemOptions.Path.IsNullOrWhiteSpace() ? Path.Combine(AppContext.BaseDirectory, "FileSystem") : fileSystemOptions.Path;
                     });
                 });
             });

@@ -12,6 +12,7 @@ using PurestAdmin.Multiplex.Contracts.IAdminUser;
 using Volo.Abp.Timing;
 
 namespace PurestAdmin.Multiplex.AdminUser;
+
 public class AdminToken(IConfiguration configuration, IClock clock) : IAdminToken, ISingletonDependency
 {
     private readonly IConfiguration _configuration = configuration;
@@ -36,6 +37,8 @@ public class AdminToken(IConfiguration configuration, IClock clock) : IAdminToke
         //JwtSecurityToken
         var token = new JwtSecurityToken(
             claims: claims,
+            issuer: jwtOptions.Issuer,
+            audience: jwtOptions.Audience,
             notBefore: _clock.Now,
             expires: _clock.Now.AddMinutes(jwtOptions.ExpiredMinutes),
             signingCredentials: signingCredentials
@@ -60,6 +63,16 @@ internal class JwtOptions
     /// 密钥
     /// </summary>
     public string SecretKey { get; set; } = "http://www.purestadmin.com";
+
+    /// <summary>
+    /// 发行方
+    /// </summary>
+    public string Issuer { get; set; }
+
+    /// <summary>
+    /// 接收方
+    /// </summary>
+    public string Audience { get; set; }
 
     /// <summary>
     /// 过期分钟
